@@ -1,0 +1,18 @@
+Issue was: we were only counting work “inside” each function (its own loops), and ignoring work done in functions it calls.
+
+- Calling a function = doing that function’s work
+So the “total cost” of a function should include:
+i) the cost of its own loops, and
+ii) the cost of every function it calls (and what those call, and so on).
+
+- Total depth = worst-case amount of nesting thius funct is responsible for
+i) Own depth: how many loops are nested in this function’s body.
+ii)Total depth: the maximum over (own depth, total depth of every function I call).
+
+- focus on same file calls only
+We only look at calls to other functions defined in the same file. For those we have an AST and can compute total depth.
+For now I've ignored External calls or pointer calls in other files
+
+- Cycles
+If A calls B and B calls A, we must not recurse forever. So we've used a visited set: when we’re already computing A, 
+if we hit A again we stop and use what we have (e.g. own depth), so we get a finite answer.

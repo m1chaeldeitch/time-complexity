@@ -7,6 +7,8 @@ This small script was made so that I can:
 ## Limitations
 I really haven't looked into analyzying recursive functions, and I'm not super confident on whether or not this tool would be useful for it.
 The script is mainly looking at the AST, ignoring anything that isn't some looping node, and then finding the weight of every looping block.
-It's also worth noting as an extension to the lack recursive analysis, the deeper rooted issue likely lies with the fact that the script fails
-to look into method calls. So if main contains no base looping structures, but calls some function "loop()" which has a single while-loop, the
-script will present loop() has being "O(n^1)" and main() as "O(n^0)".
+
+## Include work in function a method calls
+Previously, one of the issue was if main() has no loops but calls helper(which may have nested loops), then when we run main() you still do all the work inside helper. So over all cost is at least the cost of costliest helper function it calls
+Addressed the issue in complexity_analyzer.py
+Intuition notes: See Intuition.md file
